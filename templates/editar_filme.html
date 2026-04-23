@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Filme - DevFLIX</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='js/loading.js') }}"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">Dev<span>FLIX</span></h1>
+    </header>
+
+    <section class="form-container">
+        <h2>Editar Filme</h2>
+
+        <form method="POST" class="form-filme">
+            <input type="text" name="titulo" placeholder="Nome do filme" value="{{ filme.titulo }}" required>
+            <input type="text" name="genero" placeholder="Gênero" value="{{ filme.genero }}" required>
+            <input type="text" name="url_capa" placeholder="URL da Capa" value="{{ filme.url_capa }}" required>
+            <input type="date" name="ano" placeholder="Ano" value="{{ filme.ano }}" required>
+
+            <button type="submit" class="btn-save">
+                Salvar Alterações
+            </button>
+        </form>
+
+        <a href="{{ url_for('listar_filmes') }}" class="btn-back">
+            ← Voltar ao catálogo
+        </a>
+    </section>
+
+    {% include 'components/loading.html' %}
+
+    <script>
+        window.addEventListener('load', () => {
+            Loading.attachToForms('Atualizando banco de dados...');
+            Loading.attachToLinks('.btn-back', 'Voltando para o catálogo...');
+        });
+    </script>
+</body>
+
+</html>
